@@ -56,6 +56,7 @@ main{max-width:1100px;margin:auto;padding:18px 14px 60px}
 .slg{background:#fff;border-radius:22px;padding:12px 16px;margin-bottom:14px;box-shadow:0 8px 22px #0000000d;text-align:center}.slg img{width:min(420px,100%);height:auto}
 .cth{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.cth>span{font-size:46px;line-height:1.2}.cth h2{margin:0}.cth p{margin:2px 0 0;font-weight:700;color:#475569}.ct textarea{width:100%;border:3px solid #fed7aa;border-radius:14px;padding:11px 14px;font:700 17px/1.8 Tajawal,sans-serif;background:#fffbf5;color:var(--ink);resize:vertical}.ct textarea:focus{outline:none;border-color:var(--o2)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.howto{margin-top:12px;background:#f0f9ff;border:2px solid #bae6fd;border-radius:16px;padding:10px 14px;font-weight:700;color:#0c4a6e;line-height:1.9}.howto ol{margin:4px 0;padding-inline-start:22px}.howto small{color:#64748b}.hintx{font-size:13.5px;color:#64748b;font-weight:700;text-align:center;margin:10px 0 0;line-height:1.8}.mut{color:#64748b;font-weight:700;margin:0 0 8px}.rep{display:grid;gap:10px}.rr{border:2px solid #fde6cc;border-radius:16px;padding:10px 12px}.rr b{display:block;margin-bottom:6px}.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rm span{background:#f1f5f9;border-radius:12px;padding:6px;text-align:center;font-weight:800;font-size:13px;color:#94a3b8;line-height:1.6}.rm span.on{background:#fffbeb;color:#1e1b4b}.rm em{display:block;font-style:normal;font-size:15px}.tips{line-height:2.1;font-weight:700;color:#334155;padding-inline-start:4px;list-style:none}.qlinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qlinks .btn{font-size:16px}
 @media print{body *{visibility:hidden}.rep,.rep *{visibility:visible}.rep{position:absolute;top:0;right:0;left:0}}
+.priv{margin-top:16px;background:#f0fdf4;border:2px solid #bbf7d0;border-radius:16px;padding:10px 14px;font-weight:700;color:#166534;font-size:14.5px;line-height:1.9;text-align:center}
 /* section header */
 .sh{display:flex;align-items:center;gap:12px;margin:4px 0 16px;flex-wrap:wrap}
 .sh h1{margin:0;font-size:clamp(26px,4vw,36px)}
@@ -417,10 +418,10 @@ L:[
 {t:'mc',q:'أين أكتب ملاحظاتي التي تساعدني أثناء التقديم؟',o:['في ملاحظات المتحدث أسفل الشريحة','على عنوان الشريحة','داخل الصورة'],a:0}]
 ]},
 {id:'u3',n:3,name:'عالمي المتصل',ico:'📧',lessons:['البريد الإلكتروني','التواصل عبر البريد الإلكتروني'],
-sum:[['البريد الإلكتروني',['البريد الإلكتروني طريقة لإرسال الرسائل عبر الإنترنت.','العنوان يتكوّن من اسم المستخدم ثم @ ثم اسم المجال، مثل: ali@school.om.','نختار كلمة مرور قوية ولا نشاركها مع أحد.']],['التواصل عبر البريد الإلكتروني',['الرسالة فيها: إلى، والموضوع، ونص الرسالة.','نستطيع الرد والإعادة (التوجيه) وإرفاق الملفات.','نتواصل بأدب: نبدأ بالتحية ونختم بالشكر.']]],
+sum:[['البريد الإلكتروني',['البريد الإلكتروني طريقة لإرسال الرسائل عبر الإنترنت.','العنوان يتكوّن من اسم المستخدم ثم @ ثم اسم المجال، مثل: ali@school.example.','نختار كلمة مرور قوية ولا نشاركها مع أحد.']],['التواصل عبر البريد الإلكتروني',['الرسالة فيها: إلى، والموضوع، ونص الرسالة.','نستطيع الرد والإعادة (التوجيه) وإرفاق الملفات.','نتواصل بأدب: نبدأ بالتحية ونختم بالشكر.']]],
 L:[
 [{t:'mc',q:'الرمز الموجود في كل عنوان بريد إلكتروني هو…',o:['@','#','%'],a:0},
-{t:'mc',q:'أي عنوان بريد إلكتروني صحيح؟',o:['sara@school.om','sara.school.om','sara school'],a:0},
+{t:'mc',q:'أي عنوان بريد إلكتروني صحيح؟',o:['sara@school.example','sara.school.om','sara school'],a:0},
 {t:'tf',q:'أشارك كلمة مرور بريدي مع أصدقائي.',a:false},
 {t:'mc',q:'المكان الذي تصل إليه الرسائل الجديدة…',o:['البريد الوارد','سلة المحذوفات','المسودات'],a:0},
 {t:'mc',q:'الخانة التي أكتب فيها عنوان المستلم…',o:['إلى','الموضوع','التوقيع'],a:0},
@@ -433,7 +434,7 @@ L:[
 {t:'match',q:'صل كل زر بعمله:',p:[['رد','الإجابة على المرسل'],['إعادة توجيه','إرسال الرسالة لشخص آخر'],['إرسال','إرسال الرسالة'],['حذف','إزالة الرسالة']]},
 {t:'sort',q:'كلمة مرور قوية أم ضعيفة؟',b:['قوية','ضعيفة'],i:[['Om@n2040!',0],['123456',1],['Q4r#Sky9',0],['اسمي',1],['password',1]]},
 {t:'mc',q:'أريد سؤال معلمتي عن الواجب. أفضل موضوع للرسالة…',o:['سؤال عن واجب الرياضيات','مرحبا','بدون موضوع'],a:0},
-{t:'mc',q:'عنوان ali@school.om: الجزء «school.om» هو…',o:['اسم المجال','اسم المستخدم','كلمة المرور'],a:0},
+{t:'mc',q:'عنوان ali@school.example: الجزء «school.om» هو…',o:['اسم المجال','اسم المستخدم','كلمة المرور'],a:0},
 {t:'tf',q:'أبدأ رسالتي بالتحية وأختمها بالشكر.',a:true},
 {t:'mc',q:'وصلتني رسالة: «فزت بجائزة! أرسل عنوان بيتك». هذه…',o:['رسالة احتيال','رسالة من المدرسة','رسالة آمنة'],a:0},
 {t:'mc',q:'أريد إرسال صورة مشروعي لمعلمتي. أستخدم…',o:['إرفاق ملف','الرد فقط','حذف الرسالة'],a:0},
@@ -513,9 +514,12 @@ function home(){document.title='اختبر نفسك – مبادرة نحو جي
   <a class="tool" href="#parent"><i>👨‍👩‍👧</i><div><h3>ركن ولي الأمر</h3><p>تقرير تقدم الطالب ونصائح للأسرة</p></div></a>
  </div>
  <div class="how"><div><b>✍️</b>اكتب اسمك واختر الصف</div><div><b>📘</b>اختر الوحدة</div><div><b>🥉🥈🥇</b>اجتز 3 مستويات بنسبة ${CONFIG.passPercent}%</div><div><b>🏆</b>احصل على شهادتك</div></div>
- ${ST?`<p class="credit"><span>👤 ${esc(ST.name)} · الفصل ${ST.sem}</span> <button class="chip" id="chg">✏️ تغيير الاسم</button></p>`:''}
- <p class="credit"><span>تصميم: أ. بدرية بنت ناصر المشايخية</span> <span>مديرة المدرسة: أ. منى الراسبية</span></p>`);
+ ${ST?`<p class="credit"><span>👤 ${esc(ST.name)} · الفصل ${ST.sem}</span> <button class="chip" id="chg">✏️ تغيير الاسم</button> <button class="chip" id="clr">🧹 خروج ومسح بياناتي</button></p>`:''}
+ <p class="priv">🔒 خصوصيتك محفوظة: اسمك ونتائجك تُحفظ على هذا الجهاز فقط ولا تُرسل إلى أي مكان. إذا كنت تستخدم جهازًا مشتركًا اضغط «خروج ومسح بياناتي» عند الانتهاء.</p><p class="credit"><span>تصميم: أ. بدرية بنت ناصر المشايخية</span> <span>مديرة المدرسة: أ. منى الراسبية</span></p>`);
  const c=$('#chg');if(c)c.onclick=()=>askStudent(null,home);
+ const cl=$('#clr');if(cl)cl.onclick=()=>{if(!confirm('سيتم حذف اسمك ونقاطك وأوسمتك من هذا الجهاز. هل تريد المتابعة؟'))return;
+  try{Object.keys(localStorage).filter(k=>k.startsWith(P)&&k!==P+'sound').forEach(k=>localStorage.removeItem(k))}catch(e){}
+  ST=null;PR={};PTS=0;$('#pts').textContent='⭐ 0';home();};
 }
 function grade(g){const G=BANK[g];if(!ST){askStudent(g,()=>grade(g));}
  document.title='اختبر نفسك – '+G.name;
