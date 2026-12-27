@@ -146,7 +146,6 @@ footer .cred b{color:#fff}
 </style>
 </head>
 <body>
-<div class="topline"><div class="wrap"><span>وزارة التعليم · <b>المديرية العامة للتعليم بمحافظة جنوب الشرقية</b></span><span class="hide-s" id="today"></span></div></div>
 
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="الصفحة الرئيسية"><img src="logo-s.png" alt="وزارة التعليم – مدرسة رياض الشرقية للصفوف (1-4)"></a>
@@ -269,7 +268,7 @@ mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expan
 nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
 const now=new Date();
 document.getElementById('yr').textContent=now.getFullYear();
-try{document.getElementById('today').textContent=now.toLocaleDateString('ar-OM',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}catch(e){}
+
 
 /* ---------- الإحصائيات: عدّادات مخزّنة على خدمة عدّادات مجانية على الإنترنت ---------- */
 const API='https://abacus.jasoncameron.dev',NS='riyadh-jeelzaki';
