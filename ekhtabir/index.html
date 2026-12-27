@@ -170,7 +170,7 @@ main{max-width:1100px;margin:auto;padding:18px 14px 60px}
 .tab.on{background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff}
 .libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:18px}
 .lib{background:#fff;border-radius:22px;padding:16px;box-shadow:0 10px 26px #0000000d;display:flex;flex-direction:column;gap:8px}
-.lib i{font-style:normal;font-size:40px}
+.lib i{font-style:normal;font-size:40px}.lib .cov{display:block;border-radius:14px;overflow:hidden;background:#f8fafc;box-shadow:0 8px 18px #0000001a;align-self:center;width:min(180px,70%)}.lib .cov img{display:block;width:100%;height:auto}.lib .sz{color:#94a3b8;font-weight:700}.lb2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.lb2 .btn{font-size:16px;padding:10px}
 .lib h3{margin:0;font-size:20px}
 .lib p{margin:0;color:#475569;font-weight:600;font-size:14.5px;line-height:1.8}
 .soon{font-weight:800;color:#92400e;background:#fef3c7;border-radius:12px;padding:8px 12px;text-align:center;font-size:14px}
@@ -219,9 +219,11 @@ const CONFIG={
     student:'',
     parent:''
   },
-  library:{                  // روابط المكتبة الرقمية لكل صف
-    g2:{book:'',guide:''},
-    g4:{book:'',guide:''}
+  library:{                  // ملفات المكتبة الرقمية لكل صف
+    g2:{book:'../lib/book-g2.pdf',bookCover:'../lib/cover-book-g2.jpg',bookSize:'11 م.ب · 116 صفحة',
+        guide:'../lib/guide-g2.pdf',guideCover:'../lib/cover-guide-g2.jpg',guideSize:'11 م.ب · 70 صفحة'},
+    g4:{book:'../lib/book-g4.pdf',bookCover:'../lib/cover-book-g4.jpg',bookSize:'15 م.ب · 147 صفحة',
+        guide:'../lib/guide-g4.pdf',guideCover:'../lib/cover-guide-g4.jpg',guideSize:'11 م.ب · 101 صفحة'}
   },
   lessonsSite:{g2:'../grade2/',g4:'../'}
 };
@@ -679,10 +681,10 @@ async function makePDF(fname){const b=$('#pdf');const t=b.textContent;b.textCont
  b.textContent=t;b.disabled=false}
 /* ---------- library ---------- */
 function lib(tab){tab=tab||'g2';const G=BANK[tab],L=CONFIG.library[tab];document.title='المكتبة الرقمية – اختبر نفسك';
- const item=(ic,t,d,url)=>`<div class="lib"><i>${ic}</i><h3>${t}</h3><p>${d}</p>${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">📖 تصفّح وتحميل</a>`:`<div class="soon">⏳ سيُضاف الرابط قريبًا</div>`}</div>`;
+ const item=(ic,t,d,url,cover,size)=>`<div class="lib">${cover?`<a class="cov" href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(cover)}" alt="غلاف ${t}" loading="lazy"></a>`:`<i>${ic}</i>`}<h3>${t}</h3><p>${d}</p>${size?`<small class="sz">📄 PDF · ${size}</small>`:''}${url?`<div class="lb2"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">👁️ تصفّح</a><a class="btn alt" href="${esc(url)}" download>⬇️ تحميل</a></div>`:`<div class="soon">⏳ سيُضاف الرابط قريبًا</div>`}</div>`;
  view(`<div class="sh"><a class="back" href="#">→ رجوع</a><h1>📚 المكتبة الرقمية</h1></div>
  <div class="tabs" role="tablist"><button class="tab ${tab==='g2'?'on':''}" data-t="g2" role="tab">الصف الثاني</button><button class="tab ${tab==='g4'?'on':''}" data-t="g4" role="tab">الصف الرابع</button></div>
- <div class="libgrid">${item('📕','الكتاب المدرسي','كتاب الطالب «عالمي الرقمي» – '+G.name,L.book)}${item('📗','الدليل الإرشادي للطالب','دليل يساعدك على التعلم الذاتي خطوة بخطوة',L.guide)}
+ <div class="libgrid">${item('📕','كتاب الطالب','كتاب «عالمي الرقمي» – '+G.name+' – الفصل الدراسي الأول',L.book,L.bookCover,L.bookSize)}${item('📗','دليل المعلم','دليل المعلم لكتاب «عالمي الرقمي» – '+G.name+' – الفصل الدراسي الأول',L.guide,L.guideCover,L.guideSize)}
  <div class="lib"><i>🎮</i><h3>الدروس التفاعلية</h3><p>دروس ${G.name} بمراحلها الثلاث عشرة وأنشطتها</p><a class="btn pur" href="${CONFIG.lessonsSite[tab]}">🚀 افتح الدروس</a></div></div>
  <h2 style="margin:4px 0 10px">📝 ملخصات الدروس</h2>
  ${G.units.map(u=>`<details class="sumu"><summary>${u.ico} الوحدة ${u.n}: ${u.name}</summary>${u.sum.map(([t,pts])=>`<h4>${t}</h4><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`).join('')}<p style="margin:12px 0 0"><a class="btn" href="#${tab}/${u.id}">⭐ اختبر نفسك في هذه الوحدة</a></p></details>`).join('')}`);
