@@ -108,6 +108,17 @@ section.sec{padding:64px 0}
 .goal b{display:block;font-size:26px;margin-bottom:4px}
 .goal h4{font-size:16px;font-weight:800;margin-bottom:2px}
 .goal p{margin:0;font-size:14px;color:var(--mute);line-height:1.8}
+.aud{background:linear-gradient(180deg,#f6f8fc,#eef2ff)}
+.auds{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.au{--c:#0891b2;--l:#ecfeff;background:#fff;border-radius:22px;padding:22px;border:1px solid var(--line);box-shadow:0 10px 26px #0f172a0d}
+.au.p{--c:#ea580c;--l:#fff7ed}.au.t{--c:#6d28d9;--l:#f5f3ff}
+.ah{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ah span{width:56px;height:56px;border-radius:16px;background:var(--l);display:grid;place-items:center;font-size:30px}
+.ah h3{font-size:22px;font-weight:900;color:var(--c)}
+.au ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.au li a{display:block;background:var(--l);border-radius:12px;padding:10px 14px;font-weight:800;font-size:15.5px;color:#1e293b;transition:.2s}
+.au li a:hover{background:var(--c);color:#fff;transform:translateX(-3px)}
+@media(max-width:980px){.auds{grid-template-columns:1fr}}
 footer{background:#0b1e3a;color:#cbd5e1;padding:44px 0 0}
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
 footer img{height:auto;width:min(300px,100%);display:block;margin-bottom:14px}
@@ -156,6 +167,7 @@ footer .cred b{color:#fff}
     <a href="../">الصف الرابع</a>
     <a href="../ekhtabir/">اختبر نفسك</a>
     <a href="../ekhtabir/#lib">المكتبة الرقمية</a>
+    <a href="#audience">الخدمات</a>
     <a href="#stats">الإحصائيات</a>
     <a href="#about">عن المبادرة</a>
   </nav>
@@ -210,6 +222,27 @@ footer .cred b{color:#fff}
       <ul><li>180 سؤالًا</li><li>3 أوسمة</li><li>شهادة إنجاز</li></ul>
       <span class="go">ابدأ التحدي <i>←</i></span>
     </a>
+  </div>
+</div></section>
+
+<section class="sec aud" id="audience"><div class="wrap">
+  <div class="st"><small>لكل فرد في مجتمع المدرسة</small><h2>ماذا تقدّم لك المنصة؟</h2><p>اختر بطاقتك لتصل إلى ما تحتاجه بسرعة.</p></div>
+  <div class="auds">
+    <div class="au s"><div class="ah"><span>🧒</span><h3>للطالب</h3></div><ul>
+      <li><a href="../grade2/">📘 دروس الصف الثاني التفاعلية</a></li>
+      <li><a href="../">📗 دروس الصف الرابع التفاعلية</a></li>
+      <li><a href="../ekhtabir/">⭐ اختبر نفسك واجمع الأوسمة</a></li>
+      <li><a href="../ekhtabir/#lib">📚 كتابي وملخصات الدروس</a></li></ul></div>
+    <div class="au p"><div class="ah"><span>👨‍👩‍👧</span><h3>لولي الأمر</h3></div><ul>
+      <li><a href="../ekhtabir/#contact/pa">✉️ راسل معلمة المادة</a></li>
+      <li><a href="../ekhtabir/#contact/pa">📊 تقرير تقدم ابني</a></li>
+      <li><a href="../ekhtabir/#contact/pa">💡 كيف أساعد ابني في البيت</a></li>
+      <li><a href="../ekhtabir/#lib">📚 الكتاب المدرسي</a></li></ul></div>
+    <div class="au t"><div class="ah"><span>👩‍🏫</span><h3>للمعلم</h3></div><ul>
+      <li><a href="../ekhtabir/#lib/g4">📗 دليل المعلم – الصف الرابع</a></li>
+      <li><a href="../ekhtabir/#lib/g2">📘 دليل المعلم – الصف الثاني</a></li>
+      <li><a href="../">⏱️ دروس جاهزة للعرض مع المؤقت ولوحة التعزيز</a></li>
+      <li><a href="#stats">📈 مؤشرات استخدام المنصة</a></li></ul></div>
   </div>
 </div></section>
 
@@ -286,7 +319,7 @@ async function load(){
   if(first){ss('jz-v','1');const newU=!ls('jz-u');if(newU)ls('jz-u','1');
     [visits,today,vis]=await Promise.all([hit('visits'),hit(dk(now)),newU?hit('visitors'):Promise.resolve(null)])}
   const days=[...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(d.getDate()-(6-i));return d});
-  const keys=['visits','visitors','lessons','quiz','pass','certs','gr2','gr4','ekh'];
+  const keys=['visits','visitors','lessons','quiz','pass','certs','gr2','gr4','ekh','msgs'];
   const [vals,dv]=await Promise.all([Promise.all(keys.map(get)),Promise.all(days.map(d=>get(dk(d))))]);
   const V={};keys.forEach((k,i)=>V[k]=vals[i]);
   if(visits!=null)V.visits=Math.max(V.visits||0,visits);

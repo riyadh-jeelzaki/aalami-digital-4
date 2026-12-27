@@ -54,6 +54,8 @@ main{max-width:1100px;margin:auto;padding:18px 14px 60px}
 .credit{margin-top:18px;text-align:center;font-weight:800;color:#4c1d95;line-height:2.1}
 .credit span{display:inline-block;background:#fff;border-radius:999px;padding:4px 16px;margin:3px;box-shadow:0 6px 16px #4c1d9512}
 .slg{background:#fff;border-radius:22px;padding:12px 16px;margin-bottom:14px;box-shadow:0 8px 22px #0000000d;text-align:center}.slg img{width:min(420px,100%);height:auto}
+.cth{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.cth>span{font-size:46px;line-height:1.2}.cth h2{margin:0}.cth p{margin:2px 0 0;font-weight:700;color:#475569}.ct textarea{width:100%;border:3px solid #fed7aa;border-radius:14px;padding:11px 14px;font:700 17px/1.8 Tajawal,sans-serif;background:#fffbf5;color:var(--ink);resize:vertical}.ct textarea:focus{outline:none;border-color:var(--o2)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hintx{font-size:13.5px;color:#64748b;font-weight:700;text-align:center;margin:10px 0 0;line-height:1.8}.mut{color:#64748b;font-weight:700;margin:0 0 8px}.rep{display:grid;gap:10px}.rr{border:2px solid #fde6cc;border-radius:16px;padding:10px 12px}.rr b{display:block;margin-bottom:6px}.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rm span{background:#f1f5f9;border-radius:12px;padding:6px;text-align:center;font-weight:800;font-size:13px;color:#94a3b8;line-height:1.6}.rm span.on{background:#fffbeb;color:#1e1b4b}.rm em{display:block;font-style:normal;font-size:15px}.tips{line-height:2.1;font-weight:700;color:#334155;padding-inline-start:4px;list-style:none}.qlinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qlinks .btn{font-size:16px}
+@media print{body *{visibility:hidden}.rep,.rep *{visibility:visible}.rep{position:absolute;top:0;right:0;left:0}}
 /* section header */
 .sh{display:flex;align-items:center;gap:12px;margin:4px 0 16px;flex-wrap:wrap}
 .sh h1{margin:0;font-size:clamp(26px,4vw,36px)}
@@ -215,7 +217,8 @@ footer{text-align:center;color:#6b7280;font-weight:700;font-size:13.5px;padding:
 const CONFIG={
   passPercent:80,            // نسبة الاجتياز للانتقال للمستوى التالي
   questionsPerLevel:10,      // عدد الأسئلة في كل مستوى
-  forms:{                    // روابط نماذج Google Forms (اتركيها فارغة حتى تجهز)
+  teacherEmail:'badrya583@edu.moe.om', // بريد المعلمة لاستقبال رسائل نافذة التواصل
+  forms:{                    // روابط نماذج Google Forms (اختياري)
     student:'',
     parent:''
   },
@@ -690,15 +693,49 @@ function lib(tab){tab=tab||'g2';const G=BANK[tab],L=CONFIG.library[tab];document
  ${G.units.map(u=>`<details class="sumu"><summary>${u.ico} الوحدة ${u.n}: ${u.name}</summary>${u.sum.map(([t,pts])=>`<h4>${t}</h4><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`).join('')}<p style="margin:12px 0 0"><a class="btn" href="#${tab}/${u.id}">⭐ اختبر نفسك في هذه الوحدة</a></p></details>`).join('')}`);
  $$('.tab').forEach(b=>b.onclick=()=>{location.hash='lib/'+b.dataset.t});}
 /* ---------- contact ---------- */
+function progressReport(){const rows=[];for(const g of ['g2','g4'])BANK[g].units.forEach(u=>{const s=PR[key(g,u.id)];if(s&&s.some(x=>x&&x.best!=null))rows.push({g:BANK[g].name,u:'الوحدة '+u.n+': '+u.name,s})});return rows}
 function contact(tab){tab=tab||'st';document.title='نافذة التواصل – اختبر نفسك';
- const T={st:{ic:'🧒',t:'نافذة الطالب',d:'هل عندك سؤال أو فكرة؟ معلمتك تسعد بسماعك!',li:['إرسال استفسار عن درس أو سؤال','طلب المساعدة في مستوى صعب','مشاركة مقترح أو فكرة جديدة'],url:CONFIG.forms.student},
-          pa:{ic:'👨‍👩‍👧',t:'نافذة ولي الأمر',d:'نرحب بتواصلكم ومتابعتكم لتعلم أبنائكم.',li:['التواصل مع معلمة تقنية المعلومات','الاستفسار عن تعلم الأبناء وتقدمهم','إرسال الملاحظات والمقترحات'],url:CONFIG.forms.parent}}[tab];
+ const isP=tab==='pa';
+ const types=isP?['استفسار عن مستوى ابني/ابنتي','ملاحظة أو اقتراح','طلب موعد للتواصل','شكر وتقدير','أخرى']:['سؤال عن درس','أحتاج مساعدة في مستوى صعب','فكرة أو اقتراح','أخرى'];
+ const rep=progressReport();
  view(`<div class="sh"><a class="back" href="#">→ رجوع</a><h1>💬 نافذة التواصل</h1></div>
- <div class="tabs" role="tablist"><button class="tab ${tab==='st'?'on':''}" data-t="st" role="tab">🧒 الطالب</button><button class="tab ${tab==='pa'?'on':''}" data-t="pa" role="tab">👨‍👩‍👧 ولي الأمر</button></div>
- <div class="ct"><div style="font-size:54px;line-height:1.3">${T.ic}</div><h2>${T.t}</h2><p style="font-weight:700;color:#475569;margin:0">${T.d}</p><ul>${T.li.map(l=>`<li>${l}</li>`).join('')}</ul>
- ${T.url?`<a class="btn" href="${esc(T.url)}" target="_blank" rel="noopener" style="width:100%">✉️ افتح النموذج وأرسل رسالتك</a>`:`<div class="soon">⏳ سيتم تفعيل نموذج التواصل قريبًا</div>`}
- <p style="font-weight:700;color:#64748b;margin:12px 0 0;font-size:14px">معلمة المادة: أ. بدرية بنت ناصر المشايخية</p></div>`);
- $$('.tab').forEach(b=>b.onclick=()=>{location.hash='contact/'+b.dataset.t});}
+ <div class="tabs" role="tablist"><button class="tab ${!isP?'on':''}" data-t="st" role="tab">🧒 الطالب</button><button class="tab ${isP?'on':''}" data-t="pa" role="tab">👨‍👩‍👧 ولي الأمر</button></div>
+ <div class="ct">
+  <div class="cth"><span>${isP?'👨‍👩‍👧':'🧒'}</span><div><h2>${isP?'نافذة ولي الأمر':'نافذة الطالب'}</h2><p>${isP?'نرحب بتواصلكم ومتابعتكم لتعلم أبنائكم. اكتبوا رسالتكم وستصل إلى معلمة المادة مباشرة.':'عندك سؤال أو فكرة؟ اكتب رسالتك وستصل إلى معلمتك مباشرة 😊'}</p></div></div>
+  <form id="cf" novalidate>
+   ${isP?`<div class="fld"><label for="f1">اسم ولي الأمر</label><input id="f1" required autocomplete="name"></div>`:''}
+   <div class="fld"><label for="f2">اسم الطالب/الطالبة</label><input id="f2" required value="${esc(ST?ST.name:'')}"></div>
+   <div class="row2"><div class="fld"><label for="f3">الصف</label><select id="f3"><option>الصف الثاني</option><option>الصف الرابع</option></select></div>
+   <div class="fld"><label for="f4">الشعبة (اختياري)</label><input id="f4" placeholder="مثال: 4/1"></div></div>
+   <div class="fld"><label for="f5">نوع الرسالة</label><select id="f5">${types.map(t=>`<option>${t}</option>`).join('')}</select></div>
+   <div class="fld"><label for="f6">رسالتك</label><textarea id="f6" rows="5" required placeholder="اكتب رسالتك هنا…"></textarea></div>
+   ${isP?`<div class="fld"><label for="f7">رقم للتواصل (اختياري)</label><input id="f7" inputmode="tel" placeholder="9xxxxxxx"></div>`:''}
+   <div class="err" id="cer"></div>
+   <button class="btn" type="submit" style="width:100%">✉️ إرسال الرسالة إلى المعلمة</button>
+   <p class="hintx">عند الضغط يفتح تطبيق البريد في جهازك والرسالة جاهزة، اضغط «إرسال» فيه. البريد: <a href="mailto:${CONFIG.teacherEmail}">${CONFIG.teacherEmail}</a></p>
+  </form>
+ </div>
+ ${isP?`<div class="ct" style="margin-top:16px"><h2>📊 تقرير تقدم ابني/ابنتي</h2><p class="mut">يعرض ما أنجزه الطالب في «اختبر نفسك» على هذا الجهاز.</p>
+  ${rep.length?`<p style="font-weight:800;margin:6px 0">👤 ${esc(ST?ST.name:'')} · ⭐ ${PTS} نقطة</p><div class="rep">${rep.map(r=>`<div class="rr"><b>${r.g} – ${r.u}</b><div class="rm">${LV.map((l,k)=>{const x=r.s[k]||{};return `<span class="${x.pass?'on':''}">${l.md} ${l.n}<em>${x.best!=null?x.best+'%':'—'}</em></span>`}).join('')}</div></div>`).join('')}</div><button class="btn alt" id="prep" style="width:100%;margin-top:10px">🖨️ طباعة التقرير</button>`
+  :`<div class="soon">لم يبدأ الطالب أي اختبار على هذا الجهاز بعد. افتح «اختبر نفسك» من جهاز ابنك/ابنتك لترى تقدمه هنا.</div>`}</div>
+ <div class="ct" style="margin-top:16px"><h2>💡 كيف أساعد ابني في البيت؟</h2><ul class="tips">
+  <li>🕒 خصّصوا وقتًا قصيرًا ومنتظمًا (15–20 دقيقة) لمراجعة الدروس واختبر نفسك.</li>
+  <li>👀 اجلسوا مع الطفل أثناء استخدام الإنترنت، واختاروا مواقع آمنة ومفيدة.</li>
+  <li>🔒 علّموه ألا يشارك كلمة المرور أو بياناته الشخصية مع أحد.</li>
+  <li>🌟 امدحوا جهده لا الدرجة فقط، واحتفلوا بأوسمته وشهاداته.</li>
+  <li>📚 استعينوا بالكتاب ودليل المعلم في <a href="#lib">المكتبة الرقمية</a> عند الحاجة.</li>
+ </ul></div>`:`<div class="ct" style="margin-top:16px"><h2>🚀 روابط تساعدك</h2><div class="qlinks"><a class="btn pur" href="#lib">📚 المكتبة الرقمية</a><a class="btn alt" href="#">⭐ اختبر نفسك</a><a class="btn alt" href="../grade2/">دروس الصف الثاني</a><a class="btn alt" href="../">دروس الصف الرابع</a></div></div>`}`);
+ $$('.tab').forEach(b=>b.onclick=()=>{location.hash='contact/'+b.dataset.t});
+ if(ST&&ST.grade)$('#f3').value=ST.grade;
+ const pr=$('#prep');if(pr)pr.onclick=()=>window.print();
+ $('#cf').onsubmit=e=>{e.preventDefault();const v=id=>{const el=$('#'+id);return el?el.value.trim():''};
+  const need=isP?['f1','f2','f6']:['f2','f6'];const miss=need.find(id=>!v(id));
+  if(miss){$('#cer').textContent='✍️ أكمل الحقول المطلوبة من فضلك';$('#'+miss).focus();sfx.bad();return}
+  const subj=`[نحو جيل ذكي] ${isP?'رسالة ولي أمر':'رسالة طالب'} – ${v('f5')} – ${v('f2')}`;
+  const body=[isP?'اسم ولي الأمر: '+v('f1'):null,'اسم الطالب: '+v('f2'),'الصف: '+v('f3')+(v('f4')?' – الشعبة: '+v('f4'):''),'نوع الرسالة: '+v('f5'),isP&&v('f7')?'رقم التواصل: '+v('f7'):null,'','الرسالة:',v('f6'),'','— أُرسلت من منصة «نحو جيل ذكي»'].filter(x=>x!==null).join('\n');
+  try{TRK('msgs')}catch(_){}
+  location.href=`mailto:${CONFIG.teacherEmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  $('#cer').innerHTML='<span style="color:#16a34a">✅ فُتح تطبيق البريد. اضغط «إرسال» فيه لتصل رسالتك.</span>';sfx.ok()};}
 /* ---------- router ---------- */
 function route(){const h=decodeURIComponent(location.hash.slice(1));const p=h.split('/');
  $$('.modal').forEach(m=>{if(ST)m.remove()});

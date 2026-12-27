@@ -31,7 +31,13 @@ a{color:inherit}.hide{display:none!important}
 .gtq{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.gtq button,.gta button,.gtre{border:2px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:7px 0;font-weight:800;cursor:pointer;font-family:inherit;font-size:14px}
 .gta{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px}.gta .go{background:var(--ac,#0f8f80);color:#fff;border-color:transparent}.gtre{width:100%;margin-top:6px;color:#64748b}
 @media(min-width:900px){#gtp{bottom:96px;left:24px}}
-.vtag{display:inline-block;background:#fde2e8;color:#be123c;border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;margin-bottom:6px}.cit{margin-top:22px;background:linear-gradient(135deg,#fff 0%,#f0fdf4 100%);border:3px solid #16a34a;border-radius:24px;padding:16px;position:relative;overflow:hidden;text-align:right}.cit:before{content:"";position:absolute;top:0;right:0;left:0;height:8px;background:linear-gradient(90deg,#c8102e 0 33%,#fff 33% 66%,#009739 66%)}.cith{display:flex;gap:10px;align-items:center;margin:6px 0 8px}.cith>span{font-size:34px}.cith small{color:#15803d;font-weight:800;font-size:14px}.cith h2{margin:0;font-size:22px;color:#14532d}.citm{font-size:17px;line-height:1.8;font-weight:600;color:#1e293b;margin:0 0 12px}.cit .cq{background:#fff}@media(max-width:600px){.hubtop .in>b{display:none}.hubtop .in{justify-content:center;gap:6px}.hubtop .tool,.hubtop .rwd{font-size:13px;padding:4px 10px;white-space:nowrap}}.hublogo{display:block;width:min(340px,78%);height:auto;margin:0 auto 10px;filter:drop-shadow(0 2px 6px #0004)}</style>
+.vtag{display:inline-block;background:#fde2e8;color:#be123c;border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;margin-bottom:6px}.cit{margin-top:22px;background:linear-gradient(135deg,#fff 0%,#f0fdf4 100%);border:3px solid #16a34a;border-radius:24px;padding:16px;position:relative;overflow:hidden;text-align:right}.cit:before{content:"";position:absolute;top:0;right:0;left:0;height:8px;background:linear-gradient(90deg,#c8102e 0 33%,#fff 33% 66%,#009739 66%)}.cith{display:flex;gap:10px;align-items:center;margin:6px 0 8px}.cith>span{font-size:34px}.cith small{color:#15803d;font-weight:800;font-size:14px}.cith h2{margin:0;font-size:22px;color:#14532d}.citm{font-size:17px;line-height:1.8;font-weight:600;color:#1e293b;margin:0 0 12px}.cit .cq{background:#fff}@media(max-width:600px){.hubtop .in>b{display:none}.hubtop .in{justify-content:center;gap:6px}.hubtop .tool,.hubtop .rwd{font-size:13px;padding:4px 10px;white-space:nowrap}}.hublogo{display:block;width:min(340px,78%);height:auto;margin:0 auto 10px;filter:drop-shadow(0 2px 6px #0004)}.hero2b .kick{display:inline-block;background:#ffffff24;border:1px solid #ffffff45;border-radius:999px;padding:5px 16px;font:800 15px Tajawal,sans-serif;color:#fff;margin-top:4px}
+.hero2b h1{font-size:clamp(40px,7.4vw,66px)!important;line-height:1.35;margin:8px 0 6px!important}
+.hero2b p{font:700 clamp(17px,2.3vw,20px)/1.9 Tajawal,sans-serif!important;opacity:1!important;color:#f8fafc}
+.hero2b .tags span{font:800 15px Tajawal,sans-serif}
+.hero2b .stats b{font-size:30px}.hero2b .stats span{font:800 14px/1.6 Tajawal,sans-serif}
+.hublogo{width:min(300px,72%)!important;opacity:.95}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -798,9 +804,9 @@ function hub(){document.title='عالمي الرقمي – الصف الثاني
  $('#app').innerHTML=`<header class="hubtop"><div class="in"><b>💻 تقنية المعلومات · الصف الثاني</b><a class="tool" href="../" style="text-decoration:none">الصف الرابع ↗</a><a class="tool" href="../jeel/" style="text-decoration:none;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff">🏠 الواجهة الرئيسية</a><button class="rwd" id="rb">⭐ لوحة التعزيز</button></div></header>
  <section class="hero2b"><div class="in">
  <div class="ht"><img class="hublogo" src="../jeel/logo-ws.png" alt="وزارة التعليم – مدرسة رياض الشرقية للصفوف (1-4)">
-  <h1>عالمي الرقمي</h1><p>دروس تفاعلية لمنهج تقنية المعلومات: نتعلّم، نجرّب، ونتنافس في مجموعات لنصبح أبطال التقنية.</p>
-  <div class="tags"><span>📘 الصف الثاني</span><span>🗓️ الفصل الدراسي الأول</span></div>
-  <div class="by2">👩🏻‍🏫 تصميم: <b>${BY}</b></div>
+  <span class="kick">💻 عالمي الرقمي · تقنية المعلومات</span>
+  <h1>دروس الصف الثاني</h1><p>أهلًا بكم! هنا نتعلّم ونجرّب ونتنافس في مجموعات لنصبح أبطال التقنية.</p>
+  <div class="tags"><span>🗓️ الفصل الدراسي الأول</span><span>🎮 دروس تفاعلية</span></div>
   <div class="stats"><div><b>3</b><span>وحدات</span></div><div><b>16</b><span>درسًا</span></div><div><b>15</b><span>درسًا تفاعليًا جديدًا</span></div></div>
   <div class="hb"><a class="big g" href="#u1" id="sl">🚀 ابدأ التعلّم</a><button class="hw" id="rb2">⭐ لوحة التعزيز</button></div></div>
  <div class="fan">${UNITS.map(u=>`<img src="${u.cover}" alt="غلاف الوحدة ${u.n}: ${u.name}">`).join('')}</div></div></section>
