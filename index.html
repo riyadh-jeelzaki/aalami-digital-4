@@ -37,7 +37,7 @@ a{color:inherit}.hide{display:none!important}
 .hero2b .tags span{font:800 15px Tajawal,sans-serif}
 .hero2b .stats b{font-size:30px}.hero2b .stats span{font:800 14px/1.6 Tajawal,sans-serif}
 .hublogo{width:min(300px,72%)!important;opacity:.95}
-</style>
+.roles{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px}.roles>div{text-align:center}@media(max-width:560px){.roles{grid-template-columns:repeat(2,1fr)!important}}.xt{margin-top:16px;border:3px solid #fbbf24;background:linear-gradient(180deg,#fffbeb,#fff)}.xt h3{text-align:center;color:#b45309;margin:0 0 8px}.xq{border-top:1px dashed #fde68a;padding-top:10px;margin-top:10px}.xq small{display:inline-block;background:#fef3c7;color:#92400e;font-weight:800;border-radius:999px;padding:2px 12px}.xq textarea{width:100%;border:2px solid #e2e8f0;border-radius:12px;padding:8px 12px;font:600 16px Tajawal,sans-serif;resize:vertical}.xr{text-align:center;font-weight:800;color:#15803d;font-size:18px;min-height:10px}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -918,12 +918,12 @@ communicate:{
  team:{t:'سلسلة البريد',d:'العضو الأول يرسل رسالة، والثاني يرد عليها، والثالث يرفق صورة، والرابع يحفظ الصورة ويقرأ الرسائل كاملة للصف.'},
  gen:{q:[['📎','أرسلت رسالة ونسيت المرفق. ما الحل الأفضل؟',['أرسل رسالة جديدة فيها المرفق','لا أفعل شيئًا','أحذف بريدي'],0],['↩️','وصلتك رسالة موضوعها «رد: زيارتي إلى صلالة». ماذا تعني «رد:»؟',['أنها رد على رسالة سابقة','أنها خطيرة','أنها محذوفة'],0],['🐘','تريد إرسال صورة كبيرة جدًا. ماذا قد يحدث؟',['قد تُرفض لأن حجمها كبير','تصل أسرع','تتحول إلى صوت'],0]],m:'اكتشف: ما فائدة خانة «نسخة» (Cc) في الرسالة؟ ابحث مع والديك أو اسأل معلمتك.'}}
 };
-const ROLES=[['🧭','قائد المجموعة','ينظّم العمل ويوزّع المهام'],['✍️','الكاتب','يكتب الأفكار والإجابات'],['🎨','المصمم','يهتم بالشكل والتنفيذ على الحاسوب'],['🎤','المتحدث','يعرض عمل المجموعة على الصف']];
+const ROLES=[['👑','القائد/ة','يوزّع المهام وينظّم عمل المجموعة'],['🔍','المراقب/ة','يتأكد من التزام الجميع بالهدوء والتعليمات'],['🤝','المساعد/ة','يساعد زملاءه ويشرح لمن يحتاج'],['🧰','حامل/ة الأدوات','يحضر الأدوات والأجهزة ويعيدها مرتبة'],['✍️','الكاتب/ة','يكتب إجابات المجموعة وأفكارها'],['⏱️','المؤقت/ة','يراقب الوقت وينبّه المجموعة']];
 const steps=(a,id)=>`<div class="chk" id="${id}">${a.map((s,i)=>`<label><input type="checkbox"><span>${i+1}. ${s}</span></label>`).join('')}</div>`;
 const chkInit=(el,msg)=>{const bs=$$('input',el);bs.forEach(b=>b.onchange=()=>{b.parentNode.classList.toggle('d',b.checked);if(bs.every(x=>x.checked)){confetti();toast(msg)}})};
 /* 7 differentiation */
 const RT=()=>`<h1>تعلّم بالتمايز 🎨</h1><p class="sub">اختر المستوى الذي يناسبك، وانتقل للمستوى الأعلى متى ما استطعت!</p>
- <div class="lvs">${X[K].tam.map((l,i)=>`<button class="lvb l${i}" data-l="${i}"><i>${l.lv}</i><b>${l.n}</b><span>${['تذكّر وتعرّف','افهم ورتّب','طبّق وأبدع'][i]}</span><em class="hide">⭐ أنجزته</em></button>`).join('')}</div><div id="lvp"></div>`;
+ <div class="lvs">${X[K].tam.map((l,i)=>`<button class="lvb l${i}" data-l="${i}"><i>${['1','2','3'][i]}</i><b>${['🌱 مبتدئ','🌿 متوسط','🌳 متقدم'][i]}</b><span>${['تذكّر وتعرّف','افهم ورتّب','طبّق وأبدع'][i]}</span><em class="hide">⭐ أنجزته</em></button>`).join('')}</div><div id="lvp"></div>`;
 const IT=m=>{const T=X[K].tam;const done=lv=>{const b=$(`.lvb[data-l="${lv}"]`);b.classList.add('ok');$('em',b).classList.remove('hide');confetti();toast(lv<2?'أحسنت! جرّب المستوى التالي 💪':'رائع! أنجزت المستوى المتقدم 🌳')};
  const open=i=>{$$('.lvb').forEach(b=>b.classList.toggle('on',+b.dataset.l===i));const L2=T[i],p=$('#lvp');
   if(L2.k==='mcq'){p.innerHTML=`<div class="card stack">${L2.d.map((q,j)=>`<div data-q="${j}"><p class="qs" style="text-align:start;margin-bottom:8px">${j+1}. ${q[0]}</p><div class="tiles" style="justify-content:flex-start">${q[1].map((o,k)=>`<button class="tile" style="width:auto;padding:8px 16px" data-k="${k}">${o}</button>`).join('')}</div></div>`).join('')}</div>`;let got=new Set();
@@ -945,8 +945,13 @@ const IC=m=>{const x=X[K];let tm,left=0;const show=i=>{clearInterval(tm);$$('.mo
  $$('[data-g]',p).forEach(b=>b.onclick=()=>{const j=+b.dataset.g;RB.p[j]++;RB.hist.push([j,1]);saveRB();toast(`⭐ +1 ${GN[j]}`)})};
  $$('.mode button').forEach(b=>b.onclick=()=>show(+b.dataset.m));show(0)};
 /* 12 geniuses */
-const RG=()=>`<h1>🧠 تحدي العباقرة</h1><p class="sub">تعلّم ذاتي: فكّر جيدًا، فهذه الأسئلة للأذكياء فقط!</p><div id="gq"></div>`;
-const IG=m=>{const G=X[K].gen;let k=0,sc=0;const ask=()=>{if(k>=G.q.length){$('#gq').innerHTML=`<div class="card stack"><div class="qc res" style="border:0;box-shadow:none"><div class="big2">${sc===G.q.length?'🧠':'💡'}</div><b>${sc} / ${G.q.length}</b><p style="margin:0;font-weight:800">${sc===G.q.length?'عبقري! استحققت شهادة العباقرة 🏅':'جيد! أعد المحاولة لتحصل على الشهادة 💪'}</p></div>
+const RG=()=>`<h1>🧠 تحدي العباقرة</h1><p class="sub">تعلّم ذاتي: فكّر جيدًا، فهذه الأسئلة للأذكياء فقط!</p><div id="gq"></div><div id="xt"></div>`;
+const XT=()=>{const ks=Object.keys(L).filter(k=>k!==K&&CIT[k]);const pick=(f)=>shuffle([f(K),...shuffle(ks).slice(0,2).map(f)]);
+ const qs=[{h:'❤️ القيمة الوجدانية',q:'ما القيمة التي تعلّمناها في درس اليوم؟',a:D.value.t,o:pick(k=>L[k].value.t)},{h:'🇴🇲 الهوية والمواطنة',q:'كيف نعبّر عن هويتنا ووطننا في درس اليوم؟',a:CIT[K].t,o:pick(k=>CIT[k].t)}];
+ $('#xt').innerHTML=`<div class="card xt"><h3>🎟️ تحدي نهاية الحصة: قيمي وهويتي</h3>${qs.map((x,j)=>`<div class="xq" data-j="${j}"><small>${x.h}</small><p class="qs" style="text-align:start">${j+1}. ${x.q}</p><div class="tiles" style="justify-content:flex-start">${x.o.map(o=>`<button class="tile" style="width:auto;padding:8px 16px">${o}</button>`).join('')}</div></div>`).join('')}
+ <div class="xq"><small>✍️ أطبّق ما تعلّمت</small><p class="qs" style="text-align:start">3. اكتب موقفًا من حياتك تطبّق فيه قيمة «${D.value.t}».</p><textarea rows="2" placeholder="مثال: في البيت / في المدرسة…"></textarea></div><p class="xr" id="xr"></p></div>`;
+ let got=new Set();$$('#xt .xq[data-j]').forEach(d=>$$('.tile',d).forEach(b=>b.onclick=()=>{const x=qs[d.dataset.j],r=b.textContent===x.a;$$('.tile',d).forEach(t=>t.classList.remove('r','w'));b.classList.add(r?'r':'w');if(r){got.add(d.dataset.j);if(got.size===2){$('#xr').textContent='🌟 أحسنت! أنت طالب يعتز بقيمه وهويته.';confetti()}}else toast('فكّر مرة أخرى 💡')}))};
+const IG=m=>{XT();const G=X[K].gen;let k=0,sc=0;const ask=()=>{if(k>=G.q.length){$('#gq').innerHTML=`<div class="card stack"><div class="qc res" style="border:0;box-shadow:none"><div class="big2">${sc===G.q.length?'🧠':'💡'}</div><b>${sc} / ${G.q.length}</b><p style="margin:0;font-weight:800">${sc===G.q.length?'عبقري! استحققت شهادة العباقرة 🏅':'جيد! أعد المحاولة لتحصل على الشهادة 💪'}</p></div>
   <div class="mis"><b>🔭 مهمة التعلّم الذاتي</b><p>${G.m}</p><textarea id="ms" rows="3" placeholder="اكتب ما اكتشفته…"></textarea></div>
   ${sc===G.q.length?`<div class="row" style="justify-content:center"><input id="nm" placeholder="اكتب اسمك" style="border:2px solid #e2e8f0;border-radius:12px;padding:6px 12px;min-height:44px"><button class="big" id="cert" style="min-height:44px;font-size:16px">🏅 أظهر شهادتي</button></div><div id="cv"></div>`:''}
   <div class="center"><button class="ghost" id="ga">🔄 أعد التحدي</button><a class="big" href="#" style="text-decoration:none;display:inline-flex;align-items:center">🏠 كل الدروس</a></div></div>`;if(sc===G.q.length)confetti();$('#ga').onclick=()=>{k=0;sc=0;ask()};
