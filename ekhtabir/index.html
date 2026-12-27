@@ -57,6 +57,7 @@ main{max-width:1100px;margin:auto;padding:18px 14px 60px}
 .cth{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.cth>span{font-size:46px;line-height:1.2}.cth h2{margin:0}.cth p{margin:2px 0 0;font-weight:700;color:#475569}.ct textarea{width:100%;border:3px solid #fed7aa;border-radius:14px;padding:11px 14px;font:700 17px/1.8 Tajawal,sans-serif;background:#fffbf5;color:var(--ink);resize:vertical}.ct textarea:focus{outline:none;border-color:var(--o2)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.howto{margin-top:12px;background:#f0f9ff;border:2px solid #bae6fd;border-radius:16px;padding:10px 14px;font-weight:700;color:#0c4a6e;line-height:1.9}.howto ol{margin:4px 0;padding-inline-start:22px}.howto small{color:#64748b}.hintx{font-size:13.5px;color:#64748b;font-weight:700;text-align:center;margin:10px 0 0;line-height:1.8}.mut{color:#64748b;font-weight:700;margin:0 0 8px}.rep{display:grid;gap:10px}.rr{border:2px solid #fde6cc;border-radius:16px;padding:10px 12px}.rr b{display:block;margin-bottom:6px}.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rm span{background:#f1f5f9;border-radius:12px;padding:6px;text-align:center;font-weight:800;font-size:13px;color:#94a3b8;line-height:1.6}.rm span.on{background:#fffbeb;color:#1e1b4b}.rm em{display:block;font-style:normal;font-size:15px}.tips{line-height:2.1;font-weight:700;color:#334155;padding-inline-start:4px;list-style:none}.qlinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qlinks .btn{font-size:16px}
 @media print{body *{visibility:hidden}.rep,.rep *{visibility:visible}.rep{position:absolute;top:0;right:0;left:0}}
 .priv{margin-top:16px;background:#f0fdf4;border:2px solid #bbf7d0;border-radius:16px;padding:10px 14px;font-weight:700;color:#166534;font-size:14.5px;line-height:1.9;text-align:center}
+.dlhint{background:#eff6ff;border:2px solid #bfdbfe;border-radius:14px;padding:8px 12px;font-weight:700;color:#1e3a8a;font-size:14.5px;margin:0 0 16px;text-align:center}
 /* section header */
 .sh{display:flex;align-items:center;gap:12px;margin:4px 0 16px;flex-wrap:wrap}
 .sh h1{margin:0;font-size:clamp(26px,4vw,36px)}
@@ -687,14 +688,21 @@ async function makePDF(fname){const b=$('#pdf');const t=b.textContent;b.textCont
  b.textContent=t;b.disabled=false}
 /* ---------- library ---------- */
 function lib(tab){tab=tab||'g2';const G=BANK[tab],L=CONFIG.library[tab];document.title='المكتبة الرقمية – اختبر نفسك';
- const item=(ic,t,d,url,cover,size)=>`<div class="lib">${cover?`<a class="cov" href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(cover)}" alt="غلاف ${t}" loading="lazy"></a>`:`<i>${ic}</i>`}<h3>${t}</h3><p>${d}</p>${size?`<small class="sz">📄 PDF · ${size}</small>`:''}${url?`<div class="lb2"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">👁️ تصفّح</a><a class="btn alt" href="${esc(url)}" download>⬇️ تحميل</a></div>`:`<div class="soon">⏳ سيُضاف الرابط قريبًا</div>`}</div>`;
+ const item=(ic,t,d,url,cover,size)=>`<div class="lib">${cover?`<a class="cov" href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(cover)}" alt="غلاف ${t}" loading="lazy"></a>`:`<i>${ic}</i>`}<h3>${t}</h3><p>${d}</p>${size?`<small class="sz">📄 PDF · ${size}</small>`:''}${url?`<div class="lb2"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">👁️ تصفّح</a><a class="btn alt dlbtn" href="${esc(url)}" download="${esc(t)} – ${esc(G.name)}.pdf" data-name="${esc(t)} – ${esc(G.name)}.pdf">⬇️ تحميل</a></div>`:`<div class="soon">⏳ سيُضاف الرابط قريبًا</div>`}</div>`;
  view(`<div class="sh"><a class="back" href="#">→ رجوع</a><h1>📚 المكتبة الرقمية</h1></div>
  <div class="tabs" role="tablist"><button class="tab ${tab==='g2'?'on':''}" data-t="g2" role="tab">الصف الثاني</button><button class="tab ${tab==='g4'?'on':''}" data-t="g4" role="tab">الصف الرابع</button></div>
  <div class="libgrid">${item('📕','كتاب الطالب','كتاب «عالمي الرقمي» – '+G.name+' – الفصل الدراسي الأول',L.book,L.bookCover,L.bookSize)}${item('📗','دليل المعلم','دليل المعلم لكتاب «عالمي الرقمي» – '+G.name+' – الفصل الدراسي الأول',L.guide,L.guideCover,L.guideSize)}
  <div class="lib"><i>🎮</i><h3>الدروس التفاعلية</h3><p>دروس ${G.name} بمراحلها الثلاث عشرة وأنشطتها</p><a class="btn pur" href="${CONFIG.lessonsSite[tab]}">🚀 افتح الدروس</a></div></div>
- <h2 style="margin:4px 0 10px">📝 ملخصات الدروس</h2>
+ <p class="dlhint">📱 على الآيفون: بعد الضغط على «تحميل» اختر <b>«حفظ في الملفات»</b> ليُحفظ الكتاب في جهازك.</p><h2 style="margin:4px 0 10px">📝 ملخصات الدروس</h2>
  ${G.units.map(u=>`<details class="sumu"><summary>${u.ico} الوحدة ${u.n}: ${u.name}</summary>${u.sum.map(([t,pts])=>`<h4>${t}</h4><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`).join('')}<p style="margin:12px 0 0"><a class="btn" href="#${tab}/${u.id}">⭐ اختبر نفسك في هذه الوحدة</a></p></details>`).join('')}`);
- $$('.tab').forEach(b=>b.onclick=()=>{location.hash='lib/'+b.dataset.t});}
+ $$('.tab').forEach(b=>b.onclick=()=>{location.hash='lib/'+b.dataset.t});
+ $$('.dlbtn').forEach(a=>a.onclick=async e=>{e.preventDefault();const old=a.textContent;a.textContent='⏳ جارٍ التحميل…';a.style.pointerEvents='none';
+  try{const r=await fetch(a.href);if(!r.ok)throw 0;const bl=await r.blob();const f=new File([bl],a.dataset.name,{type:'application/pdf'});
+   if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|iPod/.test(navigator.userAgent)){await navigator.share({files:[f],title:a.dataset.name})}
+   else{const u=URL.createObjectURL(bl);const x=document.createElement('a');x.href=u;x.download=a.dataset.name;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+   a.textContent='✅ تم';setTimeout(()=>{a.textContent=old},2500)}
+  catch(err){if(err&&err.name==='AbortError'){a.textContent=old}else{window.open(a.href,'_blank');a.textContent=old}}
+  a.style.pointerEvents=''});}
 /* ---------- parent corner ---------- */
 function progressReport(){const rows=[];for(const g of ['g2','g4'])BANK[g].units.forEach(u=>{const s=PR[key(g,u.id)];if(s&&s.some(x=>x&&x.best!=null))rows.push({g:BANK[g].name,u:'الوحدة '+u.n+': '+u.name,s})});return rows}
 function contact(){document.title='ركن ولي الأمر – اختبر نفسك';
