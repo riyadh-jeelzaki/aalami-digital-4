@@ -217,7 +217,6 @@ footer{text-align:center;color:#6b7280;font-weight:700;font-size:13.5px;padding:
 const CONFIG={
   passPercent:80,            // نسبة الاجتياز للانتقال للمستوى التالي
   questionsPerLevel:10,      // عدد الأسئلة في كل مستوى
-  teacherEmail:'badrya583@edu.moe.om', // بريد المعلمة لاستقبال رسائل نافذة التواصل
   forms:{                    // روابط نماذج Google Forms (اختياري)
     student:'',
     parent:''
@@ -511,7 +510,7 @@ function home(){document.title='اختبر نفسك – مبادرة نحو جي
  </div>
  <div class="tools">
   <a class="tool" href="#lib"><i>📚</i><div><h3>المكتبة الرقمية</h3><p>الكتاب المدرسي والدليل وملخصات الدروس</p></div></a>
-  <a class="tool" href="#contact"><i>💬</i><div><h3>نافذة التواصل</h3><p>للطالب ولولي الأمر</p></div></a>
+  <a class="tool" href="#parent"><i>👨‍👩‍👧</i><div><h3>ركن ولي الأمر</h3><p>تقرير تقدم الطالب ونصائح للأسرة</p></div></a>
  </div>
  <div class="how"><div><b>✍️</b>اكتب اسمك واختر الصف</div><div><b>📘</b>اختر الوحدة</div><div><b>🥉🥈🥇</b>اجتز 3 مستويات بنسبة ${CONFIG.passPercent}%</div><div><b>🏆</b>احصل على شهادتك</div></div>
  ${ST?`<p class="credit"><span>👤 ${esc(ST.name)} · الفصل ${ST.sem}</span> <button class="chip" id="chg">✏️ تغيير الاسم</button></p>`:''}
@@ -692,30 +691,12 @@ function lib(tab){tab=tab||'g2';const G=BANK[tab],L=CONFIG.library[tab];document
  <h2 style="margin:4px 0 10px">📝 ملخصات الدروس</h2>
  ${G.units.map(u=>`<details class="sumu"><summary>${u.ico} الوحدة ${u.n}: ${u.name}</summary>${u.sum.map(([t,pts])=>`<h4>${t}</h4><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`).join('')}<p style="margin:12px 0 0"><a class="btn" href="#${tab}/${u.id}">⭐ اختبر نفسك في هذه الوحدة</a></p></details>`).join('')}`);
  $$('.tab').forEach(b=>b.onclick=()=>{location.hash='lib/'+b.dataset.t});}
-/* ---------- contact ---------- */
+/* ---------- parent corner ---------- */
 function progressReport(){const rows=[];for(const g of ['g2','g4'])BANK[g].units.forEach(u=>{const s=PR[key(g,u.id)];if(s&&s.some(x=>x&&x.best!=null))rows.push({g:BANK[g].name,u:'الوحدة '+u.n+': '+u.name,s})});return rows}
-function contact(tab){tab=tab||'st';document.title='نافذة التواصل – اختبر نفسك';
- const isP=tab==='pa';
- const types=isP?['استفسار عن مستوى ابني/ابنتي','ملاحظة أو اقتراح','طلب موعد للتواصل','شكر وتقدير','أخرى']:['سؤال عن درس','أحتاج مساعدة في مستوى صعب','فكرة أو اقتراح','أخرى'];
+function contact(){document.title='ركن ولي الأمر – اختبر نفسك';
  const rep=progressReport();
- view(`<div class="sh"><a class="back" href="#">→ رجوع</a><h1>💬 نافذة التواصل</h1></div>
- <div class="tabs" role="tablist"><button class="tab ${!isP?'on':''}" data-t="st" role="tab">🧒 الطالب</button><button class="tab ${isP?'on':''}" data-t="pa" role="tab">👨‍👩‍👧 ولي الأمر</button></div>
- <div class="ct">
-  <div class="cth"><span>${isP?'👨‍👩‍👧':'🧒'}</span><div><h2>${isP?'نافذة ولي الأمر':'نافذة الطالب'}</h2><p>${isP?'نرحب بتواصلكم ومتابعتكم لتعلم أبنائكم. اكتبوا رسالتكم وستصل إلى معلمة المادة مباشرة.':'عندك سؤال أو فكرة؟ اكتب رسالتك وستصل إلى معلمتك مباشرة 😊'}</p></div></div>
-  <form id="cf" novalidate>
-   ${isP?`<div class="fld"><label for="f1">اسم ولي الأمر</label><input id="f1" required autocomplete="name"></div>`:''}
-   <div class="fld"><label for="f2">اسم الطالب/الطالبة</label><input id="f2" required value="${esc(ST?ST.name:'')}"></div>
-   <div class="row2"><div class="fld"><label for="f3">الصف</label><select id="f3"><option>الصف الثاني</option><option>الصف الرابع</option></select></div>
-   <div class="fld"><label for="f4">الشعبة (اختياري)</label><input id="f4" placeholder="مثال: 4/1"></div></div>
-   <div class="fld"><label for="f5">نوع الرسالة</label><select id="f5">${types.map(t=>`<option>${t}</option>`).join('')}</select></div>
-   <div class="fld"><label for="f6">رسالتك</label><textarea id="f6" rows="5" required placeholder="اكتب رسالتك هنا…"></textarea></div>
-   ${isP?`<div class="fld"><label for="f7">رقم للتواصل (اختياري)</label><input id="f7" inputmode="tel" placeholder="9xxxxxxx"></div>`:''}
-   <div class="err" id="cer"></div>
-   <button class="btn" type="submit" style="width:100%">✉️ إرسال الرسالة إلى المعلمة</button>
-   <div class="howto"><b>كيف تُرسَل الرسالة؟</b><ol><li>اضغط الزر البرتقالي أعلاه.</li><li>يفتح تطبيق البريد والرسالة مكتوبة جاهزة.</li><li>اضغط زر الإرسال <b>⬆️</b> أعلى الرسالة.</li></ol><small>البريد: <a href="mailto:${CONFIG.teacherEmail}">${CONFIG.teacherEmail}</a></small></div>
-  </form>
- </div>
- ${isP?`<div class="ct" style="margin-top:16px"><h2>📊 تقرير تقدم ابني/ابنتي</h2><p class="mut">يعرض ما أنجزه الطالب في «اختبر نفسك» على هذا الجهاز.</p>
+ view(`<div class="sh"><a class="back" href="#">→ رجوع</a><h1>👨‍👩‍👧 ركن ولي الأمر</h1></div>
+ <div class="ct"><h2>📊 تقرير تقدم ابني/ابنتي</h2><p class="mut">يعرض ما أنجزه الطالب في «اختبر نفسك» على هذا الجهاز.</p>
   ${rep.length?`<p style="font-weight:800;margin:6px 0">👤 ${esc(ST?ST.name:'')} · ⭐ ${PTS} نقطة</p><div class="rep">${rep.map(r=>`<div class="rr"><b>${r.g} – ${r.u}</b><div class="rm">${LV.map((l,k)=>{const x=r.s[k]||{};return `<span class="${x.pass?'on':''}">${l.md} ${l.n}<em>${x.best!=null?x.best+'%':'—'}</em></span>`}).join('')}</div></div>`).join('')}</div><button class="btn alt" id="prep" style="width:100%;margin-top:10px">🖨️ طباعة التقرير</button>`
   :`<div class="soon">لم يبدأ الطالب أي اختبار على هذا الجهاز بعد. افتح «اختبر نفسك» من جهاز ابنك/ابنتك لترى تقدمه هنا.</div>`}</div>
  <div class="ct" style="margin-top:16px"><h2>💡 كيف أساعد ابني في البيت؟</h2><ul class="tips">
@@ -723,25 +704,16 @@ function contact(tab){tab=tab||'st';document.title='نافذة التواصل �
   <li>👀 اجلسوا مع الطفل أثناء استخدام الإنترنت، واختاروا مواقع آمنة ومفيدة.</li>
   <li>🔒 علّموه ألا يشارك كلمة المرور أو بياناته الشخصية مع أحد.</li>
   <li>🌟 امدحوا جهده لا الدرجة فقط، واحتفلوا بأوسمته وشهاداته.</li>
-  <li>📚 استعينوا بالكتاب ودليل المعلم في <a href="#lib">المكتبة الرقمية</a> عند الحاجة.</li>
- </ul></div>`:`<div class="ct" style="margin-top:16px"><h2>🚀 روابط تساعدك</h2><div class="qlinks"><a class="btn pur" href="#lib">📚 المكتبة الرقمية</a><a class="btn alt" href="#">⭐ اختبر نفسك</a><a class="btn alt" href="../grade2/">دروس الصف الثاني</a><a class="btn alt" href="../">دروس الصف الرابع</a></div></div>`}`);
- $$('.tab').forEach(b=>b.onclick=()=>{location.hash='contact/'+b.dataset.t});
- if(ST&&ST.grade)$('#f3').value=ST.grade;
- const pr=$('#prep');if(pr)pr.onclick=()=>window.print();
- $('#cf').onsubmit=e=>{e.preventDefault();const v=id=>{const el=$('#'+id);return el?el.value.trim():''};
-  const need=isP?['f1','f2','f6']:['f2','f6'];const miss=need.find(id=>!v(id));
-  if(miss){$('#cer').textContent='✍️ أكمل الحقول المطلوبة من فضلك';$('#'+miss).focus();sfx.bad();return}
-  const subj=`[نحو جيل ذكي] ${isP?'رسالة ولي أمر':'رسالة طالب'} – ${v('f5')} – ${v('f2')}`;
-  const body=[isP?'اسم ولي الأمر: '+v('f1'):null,'اسم الطالب: '+v('f2'),'الصف: '+v('f3')+(v('f4')?' – الشعبة: '+v('f4'):''),'نوع الرسالة: '+v('f5'),isP&&v('f7')?'رقم التواصل: '+v('f7'):null,'','الرسالة:',v('f6'),'','— أُرسلت من منصة «نحو جيل ذكي»'].filter(x=>x!==null).join('\n');
-  try{TRK('msgs')}catch(_){}
-  location.href=`mailto:${CONFIG.teacherEmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-  $('#cer').innerHTML='<span style="color:#15803d">✅ فُتح تطبيق البريد والرسالة جاهزة. <b>اضغط زر الإرسال ⬆️ في أعلى الرسالة</b> لتصل إلى المعلمة.<br>إذا ظهرت الرسالة صغيرة أسفل الشاشة، اضغط عليها لفتحها ثم أرسلها.</span>';sfx.ok()};}
+  <li>📚 استعينوا بالكتاب في <a href="#lib">المكتبة الرقمية</a> عند الحاجة.</li>
+ </ul></div>
+ <div class="ct" style="margin-top:16px"><h2>🚀 روابط مفيدة</h2><div class="qlinks"><a class="btn pur" href="#lib">📚 المكتبة الرقمية</a><a class="btn alt" href="#">⭐ اختبر نفسك</a><a class="btn alt" href="../grade2/">دروس الصف الثاني</a><a class="btn alt" href="../">دروس الصف الرابع</a></div></div>`);
+ const pr=$('#prep');if(pr)pr.onclick=()=>window.print();}
 /* ---------- router ---------- */
 function route(){const h=decodeURIComponent(location.hash.slice(1));const p=h.split('/');
  $$('.modal').forEach(m=>{if(ST)m.remove()});
  if(!h)return home();
  if(p[0]==='lib')return lib(p[1]);
- if(p[0]==='contact')return contact(p[1]);
+ if(p[0]==='contact'||p[0]==='parent')return contact();
  if(BANK[p[0]]){if(!p[1])return grade(p[0]);if(p[2]==='cert')return cert(p[0],p[1]);if(p[2]!=null)return startQuiz(p[0],p[1],+p[2]);return unit(p[0],p[1])}
  home()}
 addEventListener('hashchange',route);
