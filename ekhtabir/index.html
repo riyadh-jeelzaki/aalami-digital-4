@@ -58,6 +58,25 @@ main{max-width:1100px;margin:auto;padding:18px 14px 60px}
 @media print{body *{visibility:hidden}.rep,.rep *{visibility:visible}.rep{position:absolute;top:0;right:0;left:0}}
 .priv{margin-top:16px;background:#f0fdf4;border:2px solid #bbf7d0;border-radius:16px;padding:10px 14px;font-weight:700;color:#166534;font-size:14.5px;line-height:1.9;text-align:center}
 .dlhint{background:#eff6ff;border:2px solid #bfdbfe;border-radius:14px;padding:8px 12px;font-weight:700;color:#1e3a8a;font-size:14.5px;margin:0 0 16px;text-align:center}
+.eh{background:linear-gradient(135deg,#fff 0%,#fff3e0 100%);border-radius:30px;box-shadow:0 18px 44px #f9731622;padding:16px 12px 18px;text-align:center}
+.ehlogo{width:min(320px,80%);height:auto;margin:0 auto 6px;display:block}
+.ehg{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center}
+.ehg .k img{width:100%;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+.ehg h1{margin:4px 0 0;font-size:clamp(40px,7vw,76px);background:linear-gradient(180deg,#f97316,#c2410c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.me{display:inline-flex;gap:10px;align-items:center;margin-top:8px;background:#fff;border-radius:999px;padding:6px 16px;box-shadow:0 6px 16px #0000000f;font-weight:800}
+.me span{color:#b45309}
+.hs{font-size:22px;margin:22px 0 10px;color:#1e1b4b}
+.gate small{display:inline-block;margin-top:4px;background:#ffffff30;border-radius:999px;padding:1px 10px;font-weight:800}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.steps4 div{position:relative;background:#fff;border-radius:20px;padding:16px 8px 12px;text-align:center;font-weight:800;font-size:15px;box-shadow:0 8px 20px #0000000a;line-height:1.7}
+.steps4 b{position:absolute;top:-10px;right:50%;transform:translateX(50%);width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;display:grid;place-items:center;font-size:14px}
+.steps4 i{display:block;font-style:normal;font-size:28px}
+.libwide{display:flex;align-items:center;gap:14px;margin-top:18px;background:linear-gradient(135deg,#ede9fe,#e0f2fe);border-radius:24px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.libwide i{font-style:normal;font-size:40px}.libwide h3{margin:0;font-size:22px}.libwide p{margin:0;color:#475569;font-weight:700}
+.libwide b{margin-inline-start:auto;width:42px;height:42px;border-radius:50%;background:#6d28d9;color:#fff;display:grid;place-items:center;font-size:20px}
+.acct{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#fff;border-radius:18px;padding:10px 14px;font-weight:800}
+.acct div{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:760px){.ehg{grid-template-columns:.8fr 3fr .8fr}.ehg h1{font-size:40px;white-space:nowrap}.ehg .slogan{font-size:14.5px}.steps4{grid-template-columns:1fr 1fr;row-gap:18px}}
 /* section header */
 .sh{display:flex;align-items:center;gap:12px;margin:4px 0 16px;flex-wrap:wrap}
 .sh h1{margin:0;font-size:clamp(26px,4vw,36px)}
@@ -195,7 +214,7 @@ footer{text-align:center;color:#6b7280;font-weight:700;font-size:13.5px;padding:
  .gates,.tools{grid-template-columns:1fr}
  .how{grid-template-columns:1fr 1fr}
  .lvls{grid-template-columns:1fr}
- .brand span{display:none}
+ .brand{font-size:16px}
  .mgrid{gap:8px}.mi{font-size:15px;padding:8px}
 }
 @media print{body *{visibility:hidden}#certCanvas,#certCanvas *{visibility:visible}#certCanvas{position:fixed;inset:0;width:100%;box-shadow:none}}
@@ -203,7 +222,7 @@ footer{text-align:center;color:#6b7280;font-weight:700;font-size:13.5px;padding:
 </head>
 <body>
 <header class="bar"><div class="in">
-  <a class="brand" href="#"><i>⭐</i><span>اختبر نفسك</span></a>
+  <a class="brand" href="#" title="الصفحة الرئيسية لاختبر نفسك"><i>⭐</i><span>اختبر نفسك</span></a>
   <span class="chip pts" id="pts" title="نقاطي">⭐ 0</span>
   <button class="chip snd" id="snd" title="الصوت">🔊</button>
   <a class="chip home" href="../jeel/">🏠 الواجهة الرئيسية</a>
@@ -505,18 +524,24 @@ function askStudent(g,done){
 const app=$('#app');
 function view(h){app.innerHTML=h;scrollTo({top:0,behavior:'instant'});}
 function home(){document.title='اختبر نفسك – مبادرة نحو جيل ذكي';
- view(`<div class="slg"><img src="../jeel/logo-s.png" alt="وزارة التعليم – مدرسة رياض الشرقية للصفوف (1-4)"></div><section class="hero"><div class="k"><img src="../jeel/girl.jpg" alt=""></div><div class="c"><span class="tagini">مبادرة نحو جيل ذكي</span><h1>اختبر نفسك</h1><p class="slogan">اختبر مهاراتك… <span>طوّر قدراتك…</span> وارتقِ بتميزك</p></div><div class="k"><img src="../jeel/boy.jpg" alt=""></div></section>
+ const med=g=>BANK[g].units.reduce((a,u)=>a+lvState(g,u.id).filter(x=>x&&x.pass).length,0);
+ view(`<section class="eh">
+  <img class="ehlogo" src="../jeel/logo-s.png" alt="وزارة التعليم – مدرسة رياض الشرقية للصفوف (1-4)">
+  <div class="ehg"><div class="k"><img src="../jeel/girl.jpg" alt=""></div>
+   <div class="c"><span class="tagini">مبادرة نحو جيل ذكي</span><h1>اختبر نفسك</h1><p class="slogan">اختبر مهاراتك… <span>طوّر قدراتك…</span> وارتقِ بتميزك</p>
+   ${ST?`<div class="me"><b>👋 أهلًا ${esc(ST.name.split(' ')[0])}</b><span>⭐ ${PTS} نقطة</span></div>`:''}</div>
+   <div class="k"><img src="../jeel/boy.jpg" alt=""></div></div>
+ </section>
+ <h2 class="hs">🎯 اختر صفك وابدأ التحدي</h2>
  <div class="gates">
-  <a class="gate g2" href="#g2"><span class="n">2</span><div><h2>بوابة الصف الثاني</h2><p>3 وحدات · 90 سؤالًا · 3 أوسمة لكل وحدة</p></div><b class="go">«</b></a>
-  <a class="gate g4" href="#g4"><span class="n">4</span><div><h2>بوابة الصف الرابع</h2><p>3 وحدات · 90 سؤالًا · 3 أوسمة لكل وحدة</p></div><b class="go">«</b></a>
+  <a class="gate g2" href="#g2"><span class="n">2</span><div><h2>الصف الثاني</h2><p>3 وحدات · 90 سؤالًا</p>${ST?`<small>🏅 ${med('g2')} من 9 أوسمة</small>`:''}</div><b class="go">«</b></a>
+  <a class="gate g4" href="#g4"><span class="n">4</span><div><h2>الصف الرابع</h2><p>3 وحدات · 90 سؤالًا</p>${ST?`<small>🏅 ${med('g4')} من 9 أوسمة</small>`:''}</div><b class="go">«</b></a>
  </div>
- <div class="tools">
-  <a class="tool" href="#lib"><i>📚</i><div><h3>المكتبة الرقمية</h3><p>الكتاب المدرسي والدليل وملخصات الدروس</p></div></a>
-  <a class="tool" href="#parent"><i>👨‍👩‍👧</i><div><h3>ركن ولي الأمر</h3><p>تقرير تقدم الطالب ونصائح للأسرة</p></div></a>
- </div>
- <div class="how"><div><b>✍️</b>اكتب اسمك واختر الصف</div><div><b>📘</b>اختر الوحدة</div><div><b>🥉🥈🥇</b>اجتز 3 مستويات بنسبة ${CONFIG.passPercent}%</div><div><b>🏆</b>احصل على شهادتك</div></div>
- ${ST?`<p class="credit"><span>👤 ${esc(ST.name)} · الفصل ${ST.sem}</span> <button class="chip" id="chg">✏️ تغيير الاسم</button> <button class="chip" id="clr">🧹 خروج ومسح بياناتي</button></p>`:''}
- <p class="priv">🔒 خصوصيتك محفوظة: اسمك ونتائجك تُحفظ على هذا الجهاز فقط ولا تُرسل إلى أي مكان. إذا كنت تستخدم جهازًا مشتركًا اضغط «خروج ومسح بياناتي» عند الانتهاء.</p><p class="credit"><span>تصميم: أ. بدرية بنت ناصر المشايخية</span> <span>مديرة المدرسة: أ. منى الراسبية</span></p>`);
+ <h2 class="hs">🧭 كيف تعمل الرحلة؟</h2>
+ <div class="steps4"><div><b>1</b><i>✍️</i>اكتب اسمك</div><div><b>2</b><i>📘</i>اختر الوحدة</div><div><b>3</b><i>🥉🥈🥇</i>اجتز 3 مستويات</div><div><b>4</b><i>🏆</i>احصل على شهادتك</div></div>
+ <a class="libwide" href="#lib"><i>📚</i><div><h3>المكتبة الرقمية</h3><p>الكتاب المدرسي ودليل المعلم وملخصات الدروس</p></div><b>«</b></a>
+ ${ST?`<div class="acct"><span>👤 ${esc(ST.name)} · الفصل ${ST.sem}</span><div><button class="chip" id="chg">✏️ تغيير الاسم</button><button class="chip" id="clr">🧹 خروج ومسح بياناتي</button></div></div>`:''}
+ <p class="priv">🔒 اسمك ونتائجك تُحفظ على هذا الجهاز فقط ولا تُرسل إلى أي مكان.</p>`);
  const c=$('#chg');if(c)c.onclick=()=>askStudent(null,home);
  const cl=$('#clr');if(cl)cl.onclick=()=>{if(!confirm('سيتم حذف اسمك ونقاطك وأوسمتك من هذا الجهاز. هل تريد المتابعة؟'))return;
   try{Object.keys(localStorage).filter(k=>k.startsWith(P)&&k!==P+'sound').forEach(k=>localStorage.removeItem(k))}catch(e){}
@@ -703,29 +728,12 @@ function lib(tab){tab=tab||'g2';const G=BANK[tab],L=CONFIG.library[tab];document
    a.textContent='✅ تم';setTimeout(()=>{a.textContent=old},2500)}
   catch(err){if(err&&err.name==='AbortError'){a.textContent=old}else{window.open(a.href,'_blank');a.textContent=old}}
   a.style.pointerEvents=''});}
-/* ---------- parent corner ---------- */
-function progressReport(){const rows=[];for(const g of ['g2','g4'])BANK[g].units.forEach(u=>{const s=PR[key(g,u.id)];if(s&&s.some(x=>x&&x.best!=null))rows.push({g:BANK[g].name,u:'الوحدة '+u.n+': '+u.name,s})});return rows}
-function contact(){document.title='ركن ولي الأمر – اختبر نفسك';
- const rep=progressReport();
- view(`<div class="sh"><a class="back" href="#">→ رجوع</a><h1>👨‍👩‍👧 ركن ولي الأمر</h1></div>
- <div class="ct"><h2>📊 تقرير تقدم ابني/ابنتي</h2><p class="mut">يعرض ما أنجزه الطالب في «اختبر نفسك» على هذا الجهاز.</p>
-  ${rep.length?`<p style="font-weight:800;margin:6px 0">👤 ${esc(ST?ST.name:'')} · ⭐ ${PTS} نقطة</p><div class="rep">${rep.map(r=>`<div class="rr"><b>${r.g} – ${r.u}</b><div class="rm">${LV.map((l,k)=>{const x=r.s[k]||{};return `<span class="${x.pass?'on':''}">${l.md} ${l.n}<em>${x.best!=null?x.best+'%':'—'}</em></span>`}).join('')}</div></div>`).join('')}</div><button class="btn alt" id="prep" style="width:100%;margin-top:10px">🖨️ طباعة التقرير</button>`
-  :`<div class="soon">لم يبدأ الطالب أي اختبار على هذا الجهاز بعد. افتح «اختبر نفسك» من جهاز ابنك/ابنتك لترى تقدمه هنا.</div>`}</div>
- <div class="ct" style="margin-top:16px"><h2>💡 كيف أساعد ابني في البيت؟</h2><ul class="tips">
-  <li>🕒 خصّصوا وقتًا قصيرًا ومنتظمًا (15–20 دقيقة) لمراجعة الدروس واختبر نفسك.</li>
-  <li>👀 اجلسوا مع الطفل أثناء استخدام الإنترنت، واختاروا مواقع آمنة ومفيدة.</li>
-  <li>🔒 علّموه ألا يشارك كلمة المرور أو بياناته الشخصية مع أحد.</li>
-  <li>🌟 امدحوا جهده لا الدرجة فقط، واحتفلوا بأوسمته وشهاداته.</li>
-  <li>📚 استعينوا بالكتاب في <a href="#lib">المكتبة الرقمية</a> عند الحاجة.</li>
- </ul></div>
- <div class="ct" style="margin-top:16px"><h2>🚀 روابط مفيدة</h2><div class="qlinks"><a class="btn pur" href="#lib">📚 المكتبة الرقمية</a><a class="btn alt" href="#">⭐ اختبر نفسك</a><a class="btn alt" href="../grade2/">دروس الصف الثاني</a><a class="btn alt" href="../">دروس الصف الرابع</a></div></div>`);
- const pr=$('#prep');if(pr)pr.onclick=()=>window.print();}
 /* ---------- router ---------- */
 function route(){const h=decodeURIComponent(location.hash.slice(1));const p=h.split('/');
  $$('.modal').forEach(m=>{if(ST)m.remove()});
  if(!h)return home();
  if(p[0]==='lib')return lib(p[1]);
- if(p[0]==='contact'||p[0]==='parent')return contact();
+ 
  if(BANK[p[0]]){if(!p[1])return grade(p[0]);if(p[2]==='cert')return cert(p[0],p[1]);if(p[2]!=null)return startQuiz(p[0],p[1],+p[2]);return unit(p[0],p[1])}
  home()}
 addEventListener('hashchange',route);
